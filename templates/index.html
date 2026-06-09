@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Movies Admin</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<nav>
+    <button onclick="showGenres()">Genres</button>
+    <button onclick="showMovies()">Movies</button>
+    <button onclick="logoutUser()">Logout</button>
+</nav>
+
+<div class="container">
+
+    <!-- ===== GENRES ===== -->
+    <section id="genresSection">
+
+        <div class="card">
+            <h2>Добавить жанр</h2>
+
+            <input id="genreName" placeholder="Название">
+            <textarea id="genreDescription" placeholder="Описание"></textarea>
+
+            <button class="submit" onclick="createGenre()">
+                Добавить
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Жанры</h2>
+
+            <!-- WRAPPER FIX -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Описание</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="genresTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== MOVIES ===== -->
+    <section id="moviesSection" class="hidden">
+
+        <div class="card">
+            <h2>Добавить фильм</h2>
+
+            <input id="movieTitle" placeholder="Название фильма">
+            <textarea id="movieDescription" placeholder="Описание"></textarea>
+
+            <input id="movieYear" type="number" placeholder="Год выпуска">
+
+            <select id="movieGenre"></select>
+
+            <label>Постер</label>
+            <input id="moviePoster" type="file" accept="image/*">
+
+            <label>Трейлер</label>
+            <input id="movieTrailer" type="file" accept="video/mp4">
+
+            <button class="submit" onclick="createMovie()">
+                Добавить фильм
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Поиск и фильтрация</h2>
+
+            <input id="searchTitle" placeholder="Поиск по названию">
+
+            <select id="movieGenreFilter">
+                <option value="">Все жанры</option>
+            </select>
+
+            <input id="yearFrom" type="number" placeholder="Год от">
+            <input id="yearTo" type="number" placeholder="Год до">
+
+            <button class="submit" onclick="loadMovies()">
+                Найти
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Фильмы</h2>
+
+            <!-- WRAPPER FIX -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Постер</th>
+                            <th>Название</th>
+                            <th>Год</th>
+                            <th>Трейлер</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="moviesTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="{% static 'app.js' %}"></script>
+
+</body>
+</html>

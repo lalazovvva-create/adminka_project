@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Movies Admin - Login</title>
+
+    {% load static %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'style.css' %}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <div
+        class="card"
+        style="
+            max-width: 400px;
+            margin: 100px auto;
+        ">
+
+        <h2
+            style="
+                text-align:center;
+                margin-bottom:20px;
+            ">
+            Movies Admin
+        </h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Логин"
+                required>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Пароль"
+                required>
+
+            <button
+                type="submit"
+                class="submit"
+                style="width:100%;">
+                Войти
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
