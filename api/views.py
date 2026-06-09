@@ -10,23 +10,23 @@ import os
 
 
 def login_view(request):
+    error = None
 
     if request.method == "POST":
-
         username = request.POST["username"]
         password = request.POST["password"]
 
-        user = authenticate(
-            request,
-            username=username,
-            password=password
-        )
+        user = authenticate(request, username=username, password=password)
 
-        if user:
+        print("AUTH USER:", user)
+
+        if user is not None:
             login(request, user)
             return redirect("/")
+        else:
+            error = "Invalid username or password"
 
-    return render(request, "login.html")
+    return render(request, "login.html", {"error": error})
 
 
 def logout_view(request):
